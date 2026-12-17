@@ -2,7 +2,11 @@
 
 Model provider adapters for [Atto Studio](https://github.com/atto-studio).
 
-> Status: documentation/bootstrap only. All capabilities and tests below are proposed requirements, not verified implementations. No release or build instructions exist yet.
+**Rust prototype.** Scripted yields one local response without network access or credentials. The broader capabilities and acceptance criteria below remain design goals.
+
+## Local checks
+
+With stable Rust and Cargo installed, run `cargo test --offline --all-targets` from the repository root. The initial tests use only the standard library.
 
 ## Scope and ownership
 
