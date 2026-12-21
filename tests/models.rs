@@ -350,3 +350,10 @@ fn duplicate_provider_registration_is_rejected() {
         "invalid_request"
     );
 }
+
+#[test]
+fn scripted_provider_emits_once() {
+    let mut model = atto_studio_models::Scripted(Some("edit".into()));
+    assert_eq!(model.next().as_deref(), Some("edit"));
+    assert_eq!(model.next(), None);
+}

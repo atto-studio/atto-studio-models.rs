@@ -7,6 +7,7 @@ Model provider adapters for [Atto Studio](https://github.com/atto-studio).
 ## Implementation status
 
 - Provider abstraction with deterministic `MockProvider` streaming and bounded chunks/structured responses.
+- Compatibility `Scripted` one-shot iterator provider from the earlier prototype contract (no network access or credentials).
 - `SecretString` redacts credentials from `Debug`/`Display`; structured errors avoid echoing secrets.
 - Explicit remote-transmission consent gate and fail-closed fallback policy.
 - Usage metering with recorded token/request counts from mock streams.

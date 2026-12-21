@@ -20,6 +20,20 @@ pub const MAX_MESSAGES: usize = 256;
 /// Maximum structured response bytes.
 pub const MAX_STRUCTURED_BYTES: usize = 1_048_576;
 
+/// Local deterministic one-shot scripted provider retained from the earlier
+/// prototype contract. It yields at most one response and performs no network
+/// access or credential handling.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct Scripted(pub Option<String>);
+
+impl Iterator for Scripted {
+    type Item = String;
+
+    fn next(&mut self) -> Option<String> {
+        self.0.take()
+    }
+}
+
 /// A credential that never appears in Debug/Display output.
 #[derive(Clone, PartialEq, Eq)]
 pub struct SecretString(String);
